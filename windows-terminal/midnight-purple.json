@@ -1,0 +1,33 @@
+{
+  "scheme": {
+    "name": "Midnight Purple",
+    "background": "#1A1626",
+    "foreground": "#E6E0F5",
+    "cursorColor": "#B48CFF",
+    "selectionBackground": "#3A2F55",
+    "black": "#2A233C",
+    "red": "#FF6B81",
+    "green": "#8BE9A8",
+    "yellow": "#F5D77A",
+    "blue": "#8FA8FF",
+    "purple": "#B48CFF",
+    "cyan": "#7FDBFF",
+    "white": "#E6E0F5",
+    "brightBlack": "#6B5F8A",
+    "brightRed": "#FF8FA0",
+    "brightGreen": "#A8F0BF",
+    "brightYellow": "#FAE39C",
+    "brightBlue": "#AEC0FF",
+    "brightPurple": "#CDB0FF",
+    "brightCyan": "#A6E7FF",
+    "brightWhite": "#FFFFFF"
+  },
+  "defaults": {
+    "colorScheme": "Midnight Purple",
+    "font": { "face": "Cascadia Code", "size": 12 },
+    "padding": "12",
+    "opacity": 92,
+    "useAcrylic": true,
+    "cursorShape": "bar"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "version": 3,
+  "final_space": true,
+  "blocks": [
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#CBA6F7",
+          "template": "❮ "
+        },
+        {
+          "type": "session",
+          "style": "plain",
+          "foreground": "#F5C2E7",
+          "template": "{{ .UserName }}"
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#CDD6F4",
+          "template": " on "
+        },
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "#89B4FA",
+          "properties": { "time_format": "Monday" },
+          "template": "{{ .CurrentDate | date .Format }}"
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#CDD6F4",
+          "template": " at "
+        },
+        {
+          "type": "time",
+          "style": "plain",
+          "foreground": "#89DCEB",
+          "properties": { "time_format": "3:04 PM" },
+          "template": "{{ .CurrentDate | date .Format }}"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "right",
+      "segments": [
+        {
+          "type": "executiontime",
+          "style": "plain",
+          "foreground": "#A6ADC8",
+          "properties": { "threshold": 0, "style": "round" },
+          "template": "{{ .FormattedMs }} "
+        },
+        {
+          "type": "sysinfo",
+          "style": "plain",
+          "foreground": "#A6E3A1",
+          "template": "❯ MEM: {{ round .PhysicalPercentUsed .Precision }}% ({{ div (sub .PhysicalTotalMemory .PhysicalAvailableMemory) 1073741824 }}/{{ div .PhysicalTotalMemory 1073741824 }}GB)"
+        }
+      ]
+    },
+    {
+      "type": "prompt",
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "plain",
+          "foreground": "#F5C2E7",
+          "template": "❯ "
+        },
+        {
+          "type": "path",
+          "style": "plain",
+          "foreground": "#89DCEB",
+          "properties": { "style": "full" },
+          "template": "🗁  {{ replace \"/\" \"\\\\\" .Location }} "
+        },
+        {
+          "type": "git",
+          "style": "plain",
+          "foreground": "#FAB387",
+          "template": "⎇ {{ .HEAD }}{{ if .Working.Changed }}*{{ end }} "
+        },
+        {
+          "type": "status",
+          "style": "plain",
+          "foreground": "#CBA6F7",
+          "foreground_templates": ["{{ if gt .Code 0 }}#F38BA8{{ end }}"],
+          "properties": { "always_enabled": true },
+          "template": "✦"
+        }
+      ]
+    }
+  ]
+}

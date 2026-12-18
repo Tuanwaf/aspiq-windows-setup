@@ -1,0 +1,1 @@
+{ "name": "my-theme", "version": "0.1.0", "description": "Personal color theme for Claude Code: colored status line, side dashboard and a matching desktop look", "types": "./types/index.d.ts" }
