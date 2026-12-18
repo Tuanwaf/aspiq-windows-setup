@@ -13,7 +13,7 @@ art, system info, Claude usage, prompt ranking). Every terminal opens with the
    - Git: `winget install Git.Git`
 2. Clone this repo and run the installer from Windows PowerShell:
    ```powershell
-   git clone https://github.com/<you>/claude-code-terminal-config.git
+   git clone https://github.com/Tuanwaf/claude-code-terminal-config.git
    cd claude-code-terminal-config
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
