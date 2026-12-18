@@ -19,7 +19,11 @@ art, system info, Claude usage, prompt ranking). Every terminal opens with the
    ```
 3. **Close Windows Terminal completely** and open it again.
 4. Start `claude`, make the window wide, and type **`/dash`** once. See *Side panel* below for why.
-5. Optional, if you use komorebi: see [`komorebi/README.md`](komorebi/README.md).
+5. Optional: the **komorebi tiling setup** (same config, hotkeys and 58/42 split, started at logon):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\komorebi\install-komorebi.ps1
+   ```
+   Details: [`komorebi/README.md`](komorebi/README.md).
 
 The installer backs up every file it changes as `<file>.backup-<timestamp>`.
 Flags: `-SkipWinget` (tools already installed), `-SkipClaude` (terminal only).
@@ -36,6 +40,8 @@ Flags: `-SkipWinget` (tools already installed), `-SkipClaude` (terminal only).
 | `powershell/profile.ps1` | `Documents\WindowsPowerShell\profile.ps1` | runs fastfetch + the prompt in PowerShell windows |
 | `claude/statusline.ps1` | `~/.claude/statusline.ps1` | Claude Code's powerline status bar |
 | `claude/mods/my-theme/` | `~/.claude/mods/my-theme/` | Claude Code mod: theme colors, colored prompts, framed code blocks, side panel |
+| `komorebi/komorebi.json`, `applications.json` | `%USERPROFILE%\` | komorebi tiling config + app rules |
+| `komorebi/whkdrc` | `%USERPROFILE%\.config\whkdrc` | komorebi hotkeys |
 
 ### 1. Windows Terminal
 - Add the `scheme` object from `windows-terminal/midnight-purple.json` to `"schemes"`.

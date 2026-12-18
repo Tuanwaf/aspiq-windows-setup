@@ -18,7 +18,12 @@ The user wants this machine to look and work like their main PC. Do this:
 4. **Tell the user** to do the parts only they can:
    - Close Windows Terminal completely and reopen it.
    - In Claude Code, with the window 110+ columns wide, type `/dash` once.
-   - komorebi users: apply the 58/42 split in `komorebi/README.md`, if they want it on this PC.
+5. **komorebi:** ask whether they want the tiling setup on this PC too. If yes, run
+   `powershell -ExecutionPolicy Bypass -File .\komorebi\install-komorebi.ps1`.
+   It opens a UAC prompt the user must approve, because the logon task needs admin.
+   Then check `komorebic check` and `Get-ScheduledTask -TaskPath '\Komorebi\'`.
+   If Brave isn't at `C:\Program Files\BraveSoftware\...`, fix the alt+b line in
+   `~/.config/whkdrc`.
 
 ## Things to know
 - The machine's username differs from the main PC. The installer builds every path
