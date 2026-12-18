@@ -111,7 +111,7 @@ if (-not $SkipClaude) {
   Backup-File $sp
   $s = if (Test-Path $sp) { Read-Json $sp } else { [pscustomobject]@{} }
   Set-Prop $s 'theme' 'dark-ansi'
-  Set-Prop $s 'statusLine' ([pscustomobject]@{ type = 'command'; command = "powershell -NoProfile -ExecutionPolicy Bypass -File $claude\statusline.ps1"; padding = 0 })
+  Set-Prop $s 'statusLine' ([pscustomobject]@{ type = 'command'; command = "powershell -NoProfile -ExecutionPolicy Bypass -File $($claude -replace '\\','/')/statusline.ps1"; padding = 0 })
   if (-not $s.env) { Set-Prop $s 'env' ([pscustomobject]@{}) }
   Set-Prop $s.env 'CLAUDE_CODE_PLUGIN_DIRS' $mod
   Save-Text $sp ($s | ConvertTo-Json -Depth 20)

@@ -37,12 +37,12 @@ komorebic start --whkd
 | # | Name | Layout |
 | --- | --- | --- |
 | alt+1 | I | BSP, **58/42 split** |
-| alt+2 | II | BSP |
-| alt+3 | III | VerticalStack |
-| alt+4 | IV | Columns |
+| alt+2 | II | BSP, **58/42 split** |
+| alt+3 | III | BSP, **58/42 split** |
+| alt+4 | IV | BSP, **58/42 split** |
 | alt+5 | V | Grid |
 
-### Why workspace I is 58/42
+### Why workspaces I–IV are 58/42
 With two windows side by side, 50/50 leaves Claude Code just under the 110 columns
 it needs to dock the side panel. 58/42 fixes that. The window that is already open
 gets the 58% side, so open Claude Code first. To change it:

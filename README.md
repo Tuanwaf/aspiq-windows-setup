@@ -88,7 +88,7 @@ In `~/.claude/settings.json`:
   "theme": "dark-ansi",
   "statusLine": {
     "type": "command",
-    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:\\Users\\you\\.claude\\statusline.ps1",
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File C:/Users/you/.claude/statusline.ps1",
     "padding": 0
   },
   "env": { "CLAUDE_CODE_PLUGIN_DIRS": "C:\\Users\\you\\.claude\\mods\\my-theme" }

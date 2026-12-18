@@ -21,9 +21,9 @@
     {
       "workspaces": [
         { "name": "I", "layout": "BSP", "layout_options": { "column_ratios": [0.58] } },
-        { "name": "II", "layout": "BSP" },
-        { "name": "III", "layout": "VerticalStack" },
-        { "name": "IV", "layout": "Columns" },
+        { "name": "II", "layout": "BSP", "layout_options": { "column_ratios": [0.58] } },
+        { "name": "III", "layout": "BSP", "layout_options": { "column_ratios": [0.58] } },
+        { "name": "IV", "layout": "BSP", "layout_options": { "column_ratios": [0.58] } },
         { "name": "V", "layout": "Grid" }
       ]
     }
