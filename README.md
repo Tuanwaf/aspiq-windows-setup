@@ -47,8 +47,9 @@ The installers back up every file they change as `<file>.backup-<timestamp>`.
 Flags: `-SkipWinget` (tools already installed), `-SkipClaude` (`install.ps1`: terminal only).
 
 ### Desktop requirements and notes
-- **YASB 3.0** (alpha), installed by the script with winget (`AmN.yasb`). Since it's an alpha,
-  consider `winget pin add AmN.yasb` so a blanket `winget upgrade --all` can't break the frame.
+- **YASB 3.0** (alpha), installed by the script with winget (`AmN.yasb`) and **pinned**, so
+  `winget upgrade --all` skips it and a new alpha can't break the frame. Update it on purpose with
+  `winget upgrade AmN.yasb --force`; `winget pin remove AmN.yasb` undoes the pin.
 - **matugen** gives the frame colours from your wallpaper. There's no Windows download, so
   the script installs it only if `cargo` (Rust) is there; without it the frame keeps its saved colours.
 - **Alt+1..5** go through workspace-slide. Without it running, put those lines back in `~/.config/whkdrc`.

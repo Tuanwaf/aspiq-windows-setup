@@ -6,6 +6,7 @@
   1. komorebi + whkd with this repo's config            (komorebi\install-komorebi.ps1)
   2. YASB 3.0 + the customised yasbelestia frame         -> %USERPROFILE%\.config\yasb
   3. workspace-slide (Alt+1..5 sliding) and taskbar-hider -> %USERPROFILE%\.config\..., started at logon
+  2b. YASB is pinned in winget, so `winget upgrade --all` leaves it alone
   4. KomorebiControl: starts/stops/restarts komorebi, whkd and YASB together, from admin scheduled tasks
   5. starts everything
 
@@ -42,6 +43,10 @@ if (-not $SkipWinget) {
   Write-Step 'Installing YASB (winget)'
   winget install --id AmN.yasb -e --accept-source-agreements --accept-package-agreements --disable-interactivity
 }
+# YASB 3.0 is an alpha: pin it so `winget upgrade --all` can't update it and break the frame.
+# Update on purpose with: winget upgrade AmN.yasb --force
+winget pin add --id AmN.yasb -e --accept-source-agreements | Out-Null
+Write-Host '    YASB pinned in winget (update it with: winget upgrade AmN.yasb --force)'
 Get-Process yasb -ErrorAction SilentlyContinue | Stop-Process -Force
 
 Write-Step 'YASB config (yasbelestia frame)'
