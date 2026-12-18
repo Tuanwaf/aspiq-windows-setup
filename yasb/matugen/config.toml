@@ -1,0 +1,13 @@
+# matugen settings for YASB: apply.ps1 runs `matugen image <wallpaper>` with this file whenever the wallpaper or the
+# colour scheme changes, with {yasb} replaced by YASB's config folder (YASB_CONFIG_HOME, or ~/.config/yasb without it).
+# The bar's theme is applied by YASB when the file is saved.
+[config]
+
+[templates.yasb]
+input_path = '{yasb}/matugen/yasb-theme.template'
+output_path = '{yasb}/themes/matugen.qml'
+
+# tacky-borders' colours, which apply.ps1 copies into its config.yaml
+[templates.tacky]
+input_path = '{yasb}/matugen/tacky-colors.template'
+output_path = '{yasb}/matugen/tacky-colors.txt'

@@ -363,8 +363,6 @@ export const registerDashboard: Register = on => {
       </Box>
     )
 
-    const ctx = usage.context
-    const ctxPct = ctx.percent ?? (ctx.tokens !== undefined ? Math.round((100 * ctx.tokens) / ctx.window) : undefined)
     const memPct = l ? Math.round((l.ramUsedGb / l.ramTotalGb) * 100) : 0
     const diskPct = s && s.diskTotalGb ? Math.round((s.diskUsedGb / s.diskTotalGb) * 100) : 0
 
@@ -402,11 +400,6 @@ export const registerDashboard: Register = on => {
         </Row>
 
         <Header icon="✦" label="Claude Usage" color={C.mauve} />
-        <Row icon="✦" color={C.mauve}>
-          <Text color={C.text}>{'ctx '}</Text>
-          {ctxPct !== undefined ? <Text color={heat(ctxPct)}>{`${ctxPct}% `}</Text> : null}
-          <Text color={C.dim}>{ctx.tokens !== undefined ? `${kTok(ctx.tokens)}/${kTok(ctx.window)}` : `${kTok(ctx.window)} window`}</Text>
-        </Row>
         {usage.rateLimits.map(r => (
           <Row icon="◷" color={C.sapphire}>
             <Text color={C.text}>{`${r.kind === 'five_hour' ? '5h' : r.kind === 'seven_day' ? '7d' : cut(r.kind, 2)} `}</Text>

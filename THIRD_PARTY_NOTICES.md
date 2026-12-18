@@ -35,3 +35,10 @@ SOFTWARE.
 
 `claude/mods/my-theme/hooks/make-colors.js` and `make-colors.d.ts` are the color
 helper shipped with Claude Code's plugin-authoring skill.
+
+## yasbelestia
+
+`yasb/` is a modified copy of [AshbornXS/yasbelestia](https://github.com/AshbornXS/yasbelestia),
+a Caelestia-style shell for YASB, under the MIT License. Its licence is kept in
+[`yasb/LICENSE`](yasb/LICENSE) (Copyright (c) 2026 AshbornXS). The changes are to the hover
+panels, the launcher and the KomorebiControl integration.

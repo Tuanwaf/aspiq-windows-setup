@@ -1,9 +1,25 @@
-# Claude Code & Terminal Config
+# Aspiq's Windows Setup
 
-My Windows setup for Claude Code and Windows Terminal: the **Midnight Purple** theme,
-a powerline status bar, and a fastfetch-style **side panel** in Claude Code (wolf
-art, system info, Claude usage, prompt ranking). Every terminal opens with the
-**wolf fastfetch** and an **oh-my-posh prompt**.
+My complete Windows desktop in one repo: a **tiling desktop** (komorebi, with a YASB
+frame of panels around the screen and sliding workspaces) and a **Claude Code +
+Windows Terminal** setup (the Midnight Purple theme, a powerline status bar, and a
+fastfetch-style side panel in Claude Code). Clone it on a new PC, run two
+installers, and it looks and works the same.
+
+## What's inside
+
+| Folder | What it is |
+| --- | --- |
+| `windows-terminal/`, `fastfetch/`, `oh-my-posh/`, `powershell/` | Midnight Purple terminal theme, the wolf fastfetch, the prompt |
+| `claude/` | Claude Code's status line and the `my-theme` mod (colours + side panel) |
+| `komorebi/` | komorebi tiling config, app rules and whkd hotkeys |
+| `yasb/` | YASB config: my customised copy of [yasbelestia](https://github.com/AshbornXS/yasbelestia) (frame, panels, launcher, dashboard, wallpaper colours) |
+| `yasb-settings/` | the frame's settings (clock, units, colour scheme, hotkeys) |
+| `tools/workspace-slide/` | Hyprland-style sliding animation for Alt+1..5 workspace switches |
+| `tools/taskbar-hider/` | keeps the Windows taskbar hidden; a lone Win key opens the launcher |
+| `tools/KomorebiControl/` | small app + admin tasks that start, stop and restart komorebi, whkd and YASB together |
+| `install.ps1` | installs the terminal + Claude Code part |
+| `install-desktop.ps1` | installs the whole tiling desktop |
 
 ## Quick install (new PC)
 
@@ -11,22 +27,32 @@ art, system info, Claude usage, prompt ranking). Every terminal opens with the
    - [Windows Terminal](https://aka.ms/terminal). Open it once and close it, so its settings file exists.
    - [Claude Code](https://docs.claude.com/en/docs/claude-code), signed in.
    - Git: `winget install Git.Git`
-2. Clone this repo and run the installer from Windows PowerShell:
+2. Clone this repo and run the terminal installer from Windows PowerShell:
    ```powershell
-   git clone https://github.com/Tuanwaf/claude-code-terminal-config.git
-   cd claude-code-terminal-config
+   git clone https://github.com/Tuanwaf/aspiq-windows-setup.git
+   cd aspiq-windows-setup
    powershell -ExecutionPolicy Bypass -File .\install.ps1
    ```
 3. **Close Windows Terminal completely** and open it again.
 4. Start `claude`, make the window wide, and type **`/dash`** once. See *Side panel* below for why.
-5. Optional: the **komorebi tiling setup** (same config, hotkeys and 58/42 split, started at logon):
+5. The **tiling desktop** (komorebi + YASB frame + sliding workspaces + KomorebiControl):
    ```powershell
-   powershell -ExecutionPolicy Bypass -File .\komorebi\install-komorebi.ps1
+   powershell -ExecutionPolicy Bypass -File .\install-desktop.ps1
    ```
-   Details: [`komorebi/README.md`](komorebi/README.md).
+   It asks for admin once, then sign out and back in. On the first start YASB opens the
+   theme's welcome guide, which installs its fonts and turns on taskbar auto-hide.
+   Details: [`komorebi/README.md`](komorebi/README.md) and [`yasb/README.md`](yasb/README.md).
 
-The installer backs up every file it changes as `<file>.backup-<timestamp>`.
-Flags: `-SkipWinget` (tools already installed), `-SkipClaude` (terminal only).
+The installers back up every file they change as `<file>.backup-<timestamp>`.
+Flags: `-SkipWinget` (tools already installed), `-SkipClaude` (`install.ps1`: terminal only).
+
+### Desktop requirements and notes
+- **YASB 3.0** (alpha), installed by the script with winget (`AmN.yasb`). Since it's an alpha,
+  consider `winget pin add AmN.yasb` so a blanket `winget upgrade --all` can't break the frame.
+- **matugen** gives the frame colours from your wallpaper. There's no Windows download, so
+  the script installs it only if `cargo` (Rust) is there; without it the frame keeps its saved colours.
+- **Alt+1..5** go through workspace-slide. Without it running, put those lines back in `~/.config/whkdrc`.
+- **Alt+B** opens Brave from `C:\Program Files\BraveSoftware\...`; change it in `whkdrc` if needed.
 
 ---
 
@@ -104,6 +130,7 @@ In `~/.claude/settings.json`:
 - Width is 47 columns (`PANE_COLUMNS` in `claude/mods/my-theme/hooks/dashboard.tsx`).
 
 ## Credits
+The YASB frame is based on [AshbornXS/yasbelestia](https://github.com/AshbornXS/yasbelestia) (MIT).
 The wolf art is by tnka, and the fastfetch config is from
 [SleepyCatHey/Ultimate-Win11-Setup](https://github.com/SleepyCatHey/Ultimate-Win11-Setup)
 (MIT). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

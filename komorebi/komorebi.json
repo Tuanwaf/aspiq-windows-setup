@@ -1,4 +1,10 @@
 {
+  "animation": {
+    "enabled": true,
+    "duration": 250,
+    "style": "EaseOutBack",
+    "fps": 60
+  },
   "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.json",
   "app_specific_configuration_path": "$Env:USERPROFILE/applications.json",
   "window_hiding_behaviour": "Cloak",
@@ -8,14 +14,9 @@
   "border": true,
   "border_width": 6,
   "border_offset": -1,
-  "border_colours": { "single": "#FFFFFF", "stack": "#FFFFFF", "monocle": "#FFFFFF", "floating": "#FFFFFF", "unfocused": "#3A3A3A" },
+  "border_colours": { "single": "#a6caf2", "stack": "#bac8d9", "monocle": "#eebe7d", "floating": "#c2c7cf", "unfocused": "#42474e" },
   "ignore_rules": [
-    { "kind": "Exe", "id": "KomorebiControl.exe", "matching_strategy": "Equals" },
-    {
-      "kind": "Exe",
-      "id": "wizzly.exe",
-      "matching_strategy": "Equals"
-    }
+    { "kind": "Exe", "id": "KomorebiControl.exe", "matching_strategy": "Equals" }
   ],
   "monitors": [
     {

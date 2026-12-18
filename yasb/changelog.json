@@ -1,0 +1,52 @@
+[
+  {
+    "version": 3,
+    "date": "2026-12-07",
+    "changes": [
+      "Workspaces from GlazeWM and LeopardWM as well as komorebi",
+      "Without a window manager, the workspaces are Windows' virtual desktops, or nothing, as the guide's settings choose",
+      "Right-click an app in the app bar or the active window for its memory, processes, start and file, what it offers, such as a private window in browsers, Windows Terminal's profiles or File Explorer's folders, its windows to switch to or close, and buttons to pin it, open its folder, close it or end all its processes",
+      "Tray icons in the panel have a pin to put them on the bar",
+      "komorebi's Reload restarts it, so it reads its configuration again, and the guide's settings choose what starts and stops with it: whkd, masir or komorebi-bar",
+      "An app bar under the workspaces, off until it's turned on in the guide's settings",
+      "The utilities panel has a control centre like Windows' quick settings in place of the notifications: tiles for Wi-Fi, Bluetooth, do not disturb, the microphone, dark mode, recording, keeping awake and a screenshot, and the battery; the notifications stay in their own panel",
+      "The notifications panel shows each app's newest notification over a stack that opens to the rest, a dismiss button on every card, middle-click to dismiss, a notice while do not disturb is on, and links to Windows' notification settings",
+      "Notification pop-ups from an app already showing one take its card and count them, and a middle click puts one away",
+      "The utilities panel lists updates from Windows Update, winget and Scoop to install or skip, and the theme's own, which updates through yasbc after it backs up the config folder",
+      "The sound panel has each app's volume, the output and microphone devices behind their current one, and sliders that also scroll",
+      "komorebi's panel lists whkd's hotkeys by category, with a filter, keys drawn as keycaps, and buttons to edit whkdrc and restart whkd, from amnweb's WHKD Hotkeys addon",
+      "The guide's settings, redone: sections in a sidebar, and each setting on a card that says what it does, with switches for what's on or off",
+      "Settings for the workspaces' icons, hiding empty workspaces, opening the launcher on hover and how long notification pop-ups stay",
+      "Panels use less memory while closed",
+      "The performance page shows the temperature, clock, voltage and power of Intel and AMD processors and of NVIDIA, AMD and Intel graphics, through LibreHardwareMonitor's library with PawnIO; reinstall it from the guide's extras",
+      "The weather page changes its place from a pencil beside it",
+      "The calendars mark the public holidays of your country, from Windows' region, with their names",
+      "The guide's settings change the theme's shortcuts, recorded by pressing the keys, and can give the dashboard one",
+      "The colour scheme and dark or light mode moved from the utilities panel to the guide's settings, where they apply as soon as they're picked",
+      "Settings, notes, tasks and the holidays it fetched are kept in YASB's data folder for the theme, %LOCALAPPDATA%\\YASB\\data, the colour scheme with the other settings, and the old files move there once"
+    ]
+  },
+  {
+    "version": 2,
+    "date": "2026-12-02",
+    "changes": [
+      "A new welcome guide, with pictures of where each panel is and animations",
+      "The fonts install themselves on the first start, without administrator rights",
+      "The frame is on the main screen by default; the guide's settings put it on every screen",
+      "Settings for YASB's update check and for hiding the taskbar on its own, which the frame needs",
+      "The komorebi button hides when komorebi isn't installed",
+      "The Pomodoro's buttons stay inside the utilities panel"
+    ]
+  },
+  {
+    "version": 1,
+    "date": "2026-12-01",
+    "changes": [
+      "A welcome guide on first start, with a check of what the theme needs and its settings, and these notes after each update",
+      "Notes and tasks with dates, priorities and reminders, from the top edge's right end",
+      "A small player under the top edge, pinned from the dashboard's Media page, which now shows the player app",
+      "The CPU temperature on the dashboard on AMD Ryzen, with PawnIO",
+      "Covers that failed to load right after starting are asked for again"
+    ]
+  }
+]

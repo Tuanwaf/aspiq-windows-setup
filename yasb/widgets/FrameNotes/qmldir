@@ -1,0 +1,2 @@
+singleton NotesStore 1.0 NotesStore.qml
+singleton TodoStore 1.0 TodoStore.qml

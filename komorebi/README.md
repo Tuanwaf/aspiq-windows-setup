@@ -1,7 +1,7 @@
 # komorebi (tiling window manager)
 
-The exact komorebi setup from the main PC: komorebi 0.1.41 + whkd 0.2.10, white
-borders, 5 workspaces, and the keyboard shortcuts in `whkdrc`.
+The exact komorebi setup from the main PC: komorebi 0.1.41 + whkd 0.2.10,
+borders coloured from the wallpaper, window animations, 5 workspaces, and the keyboard shortcuts in `whkdrc`.
 
 | File | Goes to |
 | --- | --- |
@@ -23,14 +23,15 @@ It asks for admin, then:
    tile admin windows
 4. runs `komorebic check` and starts komorebi
 
-The main PC uses a small custom launcher, KomorebiControl, with a start/stop window.
-It isn't in this repo because there's no source for it. The logon task does the same
-startup job. To stop or restart by hand:
+`install-desktop.ps1` (in the repo root) then replaces that task with **KomorebiControl**
+(`tools/KomorebiControl`): it starts, stops and restarts komorebi, whkd and YASB together, from
+the admin tasks `\Komorebi\Start`, `\Komorebi\Stop` and `\Komorebi\Restart`, and has a small
+window in the Start menu. If komorebi ever freezes and the frame disappears, run the Restart task.
 
-```powershell
-komorebic stop --whkd
-komorebic start --whkd
-```
+**Alt+1..5** are handled by `tools/workspace-slide` (sliding animation), so they are commented
+out in `whkdrc`. Using komorebi without the desktop installer? Uncomment those five lines.
+
+The border colours in `komorebi.json` follow the wallpaper: YASB's matugen step rewrites them.
 
 ## Workspaces
 

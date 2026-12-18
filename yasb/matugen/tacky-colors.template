@@ -1,0 +1,5 @@
+active={{colors.primary.default.hex}}
+inactive={{colors.outline_variant.default.hex}}
+stack={{colors.secondary.default.hex}}
+monocle={{colors.tertiary.default.hex}}
+floating={{colors.on_surface_variant.default.hex}}

@@ -1,0 +1,26 @@
+{
+  "units": "metric",
+  "clock": "auto",
+  "scheme": "scheme-smart",
+  "schemeMode": "dark",
+  "recorder": "nvidia",
+  "obsPassword": "",
+  "wallpaperSource": "auto",
+  "wallpaperFolder": "",
+  "taskbar": true,
+  "workspaceIcons": true,
+  "hideEmptyWorkspaces": true,
+  "virtualDesktops": true,
+  "komorebiWith": [
+    "whkd"
+  ],
+  "launcherOnHover": false,
+  "toastTimeout": 6000,
+  "seenVersion": 0,
+  "resume": "",
+  "mediaPinned": false,
+  "launcherHotkey": "alt+space",
+  "wallpapersHotkey": "alt+shift+u",
+  "sessionHotkey": "alt+w",
+  "dashboardHotkey": ""
+}
