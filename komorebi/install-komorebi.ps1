@@ -47,13 +47,12 @@ $bin = 'C:\Program Files\komorebi\bin'
 $exe = Join-Path $bin 'komorebic-no-console.exe'
 if (-not (Test-Path $exe)) { throw "komorebi not found at $bin. Did the winget install finish?" }
 
-Write-Step 'Logon task \Komorebi\Start'
+Write-Step 'Task \Komorebi\Start (no logon trigger: KomorebiWatchdog starts komorebi at logon)'
 $user = "$env:USERDOMAIN\$env:USERNAME"
 $action    = New-ScheduledTaskAction -Execute $exe -Argument 'start --whkd' -WorkingDirectory $env:USERPROFILE
-$trigger   = New-ScheduledTaskTrigger -AtLogOn -User $user
 $principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Highest
 $settings  = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
-Register-ScheduledTask -TaskPath '\Komorebi\' -TaskName 'Start' -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Force | Out-Null
+Register-ScheduledTask -TaskPath '\Komorebi\' -TaskName 'Start' -Action $action -Principal $principal -Settings $settings -Force | Out-Null
 Write-Host "    runs: $exe start --whkd"
 
 Write-Step 'Checking config and starting komorebi now'

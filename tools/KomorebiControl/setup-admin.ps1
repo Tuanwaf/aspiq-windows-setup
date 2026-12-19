@@ -1,4 +1,4 @@
-param([string]$User)
+﻿param([string]$User)
 $ErrorActionPreference = 'Stop'
 Start-Transcript "$PSScriptRoot\setup.log" -Force
 try {
@@ -12,10 +12,9 @@ try {
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
         -ExecutionTimeLimit ([TimeSpan]::Zero) -Priority 4 -MultipleInstances IgnoreNew
 
-    $logon = New-ScheduledTaskTrigger -AtLogOn -User $User
-    Register-ScheduledTask -TaskPath '\Komorebi\' -TaskName 'Start' -Principal $principal -Settings $settings `
-        -Trigger $logon -Action (New-ScheduledTaskAction -Execute $exe -Argument '/start') -Force | Out-Null
-    foreach ($name in 'Stop', 'Restart') {
+    # No logon trigger: KomorebiWatchdog (HKCU Run) starts komorebi at logon, because processes started by
+    # Task Scheduler may not take focus and komorebi exits with "failed call to AllowSetForegroundWindow"
+    foreach ($name in 'Start', 'Stop', 'Restart') {
         Register-ScheduledTask -TaskPath '\Komorebi\' -TaskName $name -Principal $principal -Settings $settings `
             -Action (New-ScheduledTaskAction -Execute $exe -Argument "/$($name.ToLower())") -Force | Out-Null
     }

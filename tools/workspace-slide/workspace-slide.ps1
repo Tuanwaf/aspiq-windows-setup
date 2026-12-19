@@ -257,6 +257,12 @@ public class WorkspaceSlide {
 
     void Watch() {
         var t = new Thread(() => {
+            // At logon, leave komorebi alone until it runs, answers and has settled: questions while it starts can lock it up
+            int first;
+            while (Process.GetProcessesByName("komorebi").Length == 0 ||
+                   !int.TryParse(Komorebic("query focused-workspace-index"), out first))
+                Thread.Sleep(2000);
+            Thread.Sleep(10000);
             while (true) {
                 int i;
                 if (!busy && int.TryParse(Komorebic("query focused-workspace-index"), out i)) known = i;

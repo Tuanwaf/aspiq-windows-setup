@@ -22,8 +22,8 @@ The user wants this machine to look and work like their main PC. Do this:
    workspace-slide, taskbar-hider, KomorebiControl). If yes, run
    `powershell -ExecutionPolicy Bypass -File .\install-desktop.ps1`.
    It opens a UAC prompt the user must approve. Then check `komorebic check`,
-   `Get-ScheduledTask -TaskPath '\Komorebi\'` (Start, Stop, Restart) and that `yasb.exe` runs
-   unelevated, and tell them to sign out and back in once.
+   `Get-ScheduledTask -TaskPath '\Komorebi\'` (Start, Stop, Restart), that `yasb.exe` runs
+   unelevated and that the `KomorebiWatchdog` value is in the HKCU Run key, and tell them to sign out and back in once.
    If Brave isn't at `C:\Program Files\BraveSoftware\...`, fix the alt+b line in
    `~/.config/whkdrc`.
 

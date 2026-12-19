@@ -8,6 +8,7 @@
   3. workspace-slide (Alt+1..5 sliding) and taskbar-hider -> %USERPROFILE%\.config\..., started at logon
   2b. YASB is pinned in winget, so `winget upgrade --all` leaves it alone
   4. KomorebiControl: starts/stops/restarts komorebi, whkd and YASB together, from admin scheduled tasks
+     + KomorebiWatchdog (at logon): starts all three, and restarts them when komorebi freezes
   5. starts everything
 
   Existing files and folders are backed up as <name>.backup-<timestamp>.
@@ -80,7 +81,8 @@ foreach ($t in @(
   $dir = Join-Path $config $t.Name
   New-Item -ItemType Directory -Force $dir | Out-Null
   Copy-Item "$here\tools\$($t.Name)\$($t.Name).ps1" $dir -Force
-  $cmd = "powershell.exe -NoProfile $($t.Sta)-ExecutionPolicy Bypass -WindowStyle Hidden -File `"$dir\$($t.Name).ps1`""
+  # conhost --headless: with Windows Terminal as the default terminal, -WindowStyle Hidden still leaves a window open
+  $cmd = "conhost.exe --headless powershell.exe -NoProfile $($t.Sta)-ExecutionPolicy Bypass -WindowStyle Hidden -File `"$dir\$($t.Name).ps1`""
   Set-ItemProperty $run $t.Key $cmd
   Write-Host "    $dir (at logon)"
 }
@@ -99,11 +101,22 @@ if (-not (Test-Path "$build\KomorebiControl.exe")) { throw 'KomorebiControl did 
 & "$build\setup-admin.ps1" -User "$env:USERDOMAIN\$env:USERNAME"
 if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw 'KomorebiControl setup failed; see setup.log in ' + $build }
 
+# 4b. KomorebiWatchdog: unelevated, at logon; starts komorebi, whkd and YASB, then runs \Komorebi\Restart when komorebi stops answering
+$wd = Join-Path $env:LOCALAPPDATA 'Programs\KomorebiWatchdog'
+New-Item -ItemType Directory -Force $wd | Out-Null
+Push-Location $build
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /optimize /win32icon:kc.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll `
+  /out:"$wd\KomorebiWatchdog.exe" KomorebiWatchdog.cs
+Pop-Location
+if (-not (Test-Path "$wd\KomorebiWatchdog.exe")) { throw 'KomorebiWatchdog did not build.' }
+Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' 'KomorebiWatchdog' "`"$wd\KomorebiWatchdog.exe`""
+Write-Host "    $wd (at logon)"
+
 # 5. start komorebi, whkd and YASB (YASB unelevated). workspace-slide and taskbar-hider start at the next logon:
 #    started from this admin window they would run elevated.
 Write-Step 'Starting'
 Start-ScheduledTask -TaskPath '\Komorebi\' -TaskName 'Restart'
 
 Write-Host "`nDone. komorebi, whkd and YASB now start at every logon; KomorebiControl is in the Start menu." -ForegroundColor Green
-Write-Host 'Sign out and back in once, so workspace-slide and taskbar-hider start as your normal user.'
+Write-Host 'Sign out and back in once, so workspace-slide, taskbar-hider and the watchdog start as your normal user.'
 Write-Host 'On the first start YASB opens the theme guide: it installs the fonts and turns on taskbar auto-hide.'
