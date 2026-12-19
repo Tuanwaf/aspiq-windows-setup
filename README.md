@@ -17,7 +17,9 @@ installers, and it looks and works the same.
 | `yasb-settings/` | the frame's settings (clock, units, colour scheme, hotkeys) |
 | `tools/workspace-slide/` | Hyprland-style sliding animation for Alt+1..5 workspace switches |
 | `tools/taskbar-hider/` | keeps the Windows taskbar hidden; a lone Win key opens the launcher |
-| `tools/KomorebiControl/` | small app + admin tasks that start, stop and restart komorebi, whkd and YASB together |
+| `tools/KomorebiControl/` | small app + admin tasks that start, stop and restart komorebi, whkd and YASB together, plus a watchdog that restarts them when komorebi freezes |
+| `aspiq-desktop/` | Rust tray app that starts komorebi, whkd, workspace-slide and the bar at login and keeps them healthy (`install.ps1`; replaces the separate login tools) |
+| `aspiq-bar/` | native Rust bar replacing YASB: the yasbelestia frame, workspaces, taskbar, tray, dashboard (with a GitHub contributions year), launcher, notifications and more |
 | `install.ps1` | installs the terminal + Claude Code part |
 | `install-desktop.ps1` | installs the whole tiling desktop |
 
